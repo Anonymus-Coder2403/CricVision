@@ -1,0 +1,43 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Preprocessor output — agents/preprocessor.py writes segments here on every run.
+# Source clips live outside the repo in ../cricvision-assets/.
+sample_data/*.mp4
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Temp files
+*.tmp
+/tmp/
+
+# Claude Code local
+CLAUDE.local.md

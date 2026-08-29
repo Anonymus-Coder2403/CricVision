@@ -1,0 +1,20 @@
+# Files Claude Code should not auto-load into context
+
+# Large binary files
+sample_data/*.mp4
+sample_data/*.mov
+sample_data/*.avi
+sample_data/*.jpg
+sample_data/*.png
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Env files (blocked by settings.json deny rules too)
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/

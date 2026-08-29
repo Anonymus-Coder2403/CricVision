@@ -1,0 +1,182 @@
+{
+  "deliveries": [
+    {
+      "delivery": {
+        "bowler_arm": "right",
+        "delivery_type": "pace",
+        "pace_variant": "fast",
+        "spin_variant": null,
+        "line": "off_stump",
+        "length": "good",
+        "swing_movement": "outswinger"
+      },
+      "shot": {
+        "batsman_hand": "right",
+        "shot_type": "cover_drive",
+        "shot_direction": "cover",
+        "elevation": "ground",
+        "timing": "on_time",
+        "contact": "middle_of_bat"
+      },
+      "outcome": { "runs": 4, "boundary": true, "wicket": false, "wicket_type": null, "extras": null },
+      "context": { "batsman_name": "Virat Kohli", "bowler_name": "Jasprit Bumrah", "score": "45/1", "overs": "6.3", "match_situation": "Powerplay" },
+      "confidence": { "shot_type": "high", "delivery_type": "high", "overall": "high" }
+    },
+    {
+      "delivery": {
+        "bowler_arm": "right",
+        "delivery_type": "pace",
+        "pace_variant": "fast",
+        "spin_variant": null,
+        "line": "outside_off",
+        "length": "short",
+        "swing_movement": "straight"
+      },
+      "shot": {
+        "batsman_hand": "right",
+        "shot_type": "pull",
+        "shot_direction": "midwicket",
+        "elevation": "aerial",
+        "timing": "early",
+        "contact": "middle_of_bat"
+      },
+      "outcome": { "runs": 6, "boundary": true, "wicket": false, "wicket_type": null, "extras": null },
+      "context": { "batsman_name": "Virat Kohli", "bowler_name": "Jasprit Bumrah", "score": "49/1", "overs": "6.4", "match_situation": "Powerplay" },
+      "confidence": { "shot_type": "high", "delivery_type": "high", "overall": "high" }
+    },
+    {
+      "delivery": {
+        "bowler_arm": "right",
+        "delivery_type": "pace",
+        "pace_variant": "medium",
+        "spin_variant": null,
+        "line": "middle",
+        "length": "full",
+        "swing_movement": "inswinger"
+      },
+      "shot": {
+        "batsman_hand": "right",
+        "shot_type": "flick",
+        "shot_direction": "mid_on",
+        "elevation": "ground",
+        "timing": "on_time",
+        "contact": "middle_of_bat"
+      },
+      "outcome": { "runs": 2, "boundary": false, "wicket": false, "wicket_type": null, "extras": null },
+      "context": { "batsman_name": "Virat Kohli", "bowler_name": "Mohammed Shami", "score": "55/1", "overs": "7.1", "match_situation": null },
+      "confidence": { "shot_type": "high", "delivery_type": "medium", "overall": "high" }
+    },
+    {
+      "delivery": {
+        "bowler_arm": "right",
+        "delivery_type": "pace",
+        "pace_variant": "fast",
+        "spin_variant": null,
+        "line": "off_stump",
+        "length": "good",
+        "swing_movement": "outswinger"
+      },
+      "shot": {
+        "batsman_hand": "right",
+        "shot_type": "defense_forward",
+        "shot_direction": null,
+        "elevation": "ground",
+        "timing": "on_time",
+        "contact": "middle_of_bat"
+      },
+      "outcome": { "runs": 0, "boundary": false, "wicket": false, "wicket_type": null, "extras": null },
+      "context": { "batsman_name": "Virat Kohli", "bowler_name": "Mohammed Shami", "score": "57/1", "overs": "7.2", "match_situation": null },
+      "confidence": { "shot_type": "high", "delivery_type": "high", "overall": "high" }
+    },
+    {
+      "delivery": {
+        "bowler_arm": "left",
+        "delivery_type": "spin",
+        "pace_variant": null,
+        "spin_variant": "leg_spin",
+        "line": "leg_stump",
+        "length": "full",
+        "swing_movement": null
+      },
+      "shot": {
+        "batsman_hand": "right",
+        "shot_type": "sweep",
+        "shot_direction": "fine_leg",
+        "elevation": "ground",
+        "timing": "on_time",
+        "contact": "middle_of_bat"
+      },
+      "outcome": { "runs": 4, "boundary": true, "wicket": false, "wicket_type": null, "extras": null },
+      "context": { "batsman_name": "Virat Kohli", "bowler_name": "Yuzvendra Chahal", "score": "57/1", "overs": "8.1", "match_situation": null },
+      "confidence": { "shot_type": "medium", "delivery_type": "medium", "overall": "medium" }
+    },
+    {
+      "delivery": {
+        "bowler_arm": "left",
+        "delivery_type": "spin",
+        "pace_variant": null,
+        "spin_variant": "leg_spin",
+        "line": "outside_off",
+        "length": "good",
+        "swing_movement": null
+      },
+      "shot": {
+        "batsman_hand": "right",
+        "shot_type": "cut",
+        "shot_direction": "point",
+        "elevation": "ground",
+        "timing": "late",
+        "contact": "middle_of_bat"
+      },
+      "outcome": { "runs": 1, "boundary": false, "wicket": false, "wicket_type": null, "extras": null },
+      "context": { "batsman_name": "Virat Kohli", "bowler_name": "Yuzvendra Chahal", "score": "61/1", "overs": "8.2", "match_situation": null },
+      "confidence": { "shot_type": "high", "delivery_type": "high", "overall": "high" }
+    }
+  ],
+  "stats": {
+    "total_runs": 17,
+    "total_balls": 6,
+    "boundaries": { "fours": 2, "sixes": 1 },
+    "wickets": 0,
+    "extras": { "wides": 0, "no_balls": 0, "leg_byes": 0, "byes": 0 },
+    "dot_balls": 1,
+    "shot_distribution": {
+      "cover_drive": 1,
+      "pull": 1,
+      "flick": 1,
+      "defense_forward": 1,
+      "sweep": 1,
+      "cut": 1
+    },
+    "scoring_zones": {
+      "cover": 4,
+      "midwicket": 6,
+      "mid_on": 2,
+      "fine_leg": 4,
+      "point": 1
+    },
+    "delivery_breakdown": {
+      "good": 3,
+      "short": 1,
+      "full": 2
+    },
+    "line_breakdown": {
+      "off_stump": 2,
+      "outside_off": 2,
+      "middle": 1,
+      "leg_stump": 1
+    },
+    "run_rate": 17.0,
+    "dot_ball_percentage": 16.7,
+    "boundary_percentage": 50.0,
+    "batsmen": {
+      "Virat Kohli": { "runs": 17, "balls": 6, "boundaries": 3 }
+    },
+    "bowlers": {
+      "Jasprit Bumrah": { "runs": 10, "balls": 2, "wickets": 0 },
+      "Mohammed Shami": { "runs": 2, "balls": 2, "wickets": 0 },
+      "Yuzvendra Chahal": { "runs": 5, "balls": 2, "wickets": 0 }
+    }
+  },
+  "report": "Kohli has been in sublime touch in this passage of play, scoring 17 runs off just 6 deliveries at a strike rate of 283.3. The right-hander has shown remarkable versatility in his shot selection, deploying six different shots across these deliveries — from the classical cover drive to the aggressive pull and the deft sweep.\n\nThe scoring zones tell an interesting story. The midwicket region has been the most productive with a massive six off a short ball from Bumrah, while the cover region yielded a trademark boundary. The fine leg sweep against Chahal suggests Kohli is reading the spinners well and is willing to be unorthodox when the length invites it.\n\nFrom a bowling perspective, the good length has been the most used option (3 of 6 deliveries) but has only yielded one dot ball. Bumrah's outswingers on off stump were initially respected but then punished. Chahal's leg spin hasn't found the right line yet, conceding runs to both fine leg and point. The dot ball percentage of just 16.7% indicates the bowlers are under significant pressure in this phase."
+}
