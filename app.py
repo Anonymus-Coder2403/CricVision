@@ -22,6 +22,67 @@ from agents.reporter import generate_report
 from utils.visualizations import draw_wagon_wheel, draw_pitch_map, draw_shot_distribution
 from utils.schemas import validate_analysis
 
+
+def _show_results(stats: dict, deliveries: list, report: str):
+    """Render the analysis dashboard."""
+
+    st.divider()
+
+    # Key metrics row
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Total Runs", stats.get("total_runs", 0))
+    m2.metric("Run Rate", stats.get("run_rate", 0))
+
+    fours = stats.get("boundaries", {}).get("fours", 0)
+    sixes = stats.get("boundaries", {}).get("sixes", 0)
+    m3.metric("Boundaries", f"{fours}×4  {sixes}×6")
+    m4.metric("Dot Ball %", f"{stats.get('dot_ball_percentage', 0)}%")
+
+    st.divider()
+
+    # Charts row
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.subheader("Wagon Wheel")
+        fig_wagon = draw_wagon_wheel(stats.get("scoring_zones", {}))
+        st.plotly_chart(fig_wagon, use_container_width=True)
+
+    with col2:
+        st.subheader("Pitch Map")
+        fig_pitch = draw_pitch_map(stats.get("delivery_breakdown", {}))
+        st.plotly_chart(fig_pitch, use_container_width=True)
+
+    # Shot distribution
+    st.subheader("Shot Distribution")
+    fig_shots = draw_shot_distribution(stats.get("shot_distribution", {}))
+    st.plotly_chart(fig_shots, use_container_width=True)
+
+    # Match report
+    st.subheader("AI Match Report")
+    st.write(report)
+
+    # Raw data
+    with st.expander("📊 Raw delivery data"):
+        st.json(deliveries)
+
+    with st.expander("📈 Full statistics"):
+        st.json(stats)
+
+    # Download button
+    export = {
+        "deliveries": deliveries,
+        "stats": stats,
+        "report": report,
+    }
+    st.download_button(
+        "💾 Download Results (JSON)",
+        data=json.dumps(export, indent=2),
+        file_name="cricvision_results.json",
+        mime="application/json",
+    )
+
+
 # ---------------------------------------------------------------------------
 # Page config
 # ---------------------------------------------------------------------------
@@ -37,11 +98,13 @@ st.set_page_config(
 st.sidebar.title("🏏 CricVision")
 st.sidebar.caption("AI-powered cricket match analysis")
 
-api_key = st.sidebar.text_input(
+env_key = os.getenv("GEMINI_API_KEY", "")
+user_key = st.sidebar.text_input(
     "Gemini API Key",
     type="password",
     help="Get your key from https://aistudio.google.com/apikey",
 )
+api_key = env_key or user_key
 
 demo_mode = st.sidebar.checkbox(
     "Demo Mode",
@@ -178,64 +241,4 @@ elif "stats" in st.session_state:
         st.session_state["stats"],
         st.session_state["deliveries"],
         st.session_state["report"],
-    )
-
-
-def _show_results(stats: dict, deliveries: list, report: str):
-    """Render the analysis dashboard."""
-
-    st.divider()
-
-    # Key metrics row
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Total Runs", stats.get("total_runs", 0))
-    m2.metric("Run Rate", stats.get("run_rate", 0))
-
-    fours = stats.get("boundaries", {}).get("fours", 0)
-    sixes = stats.get("boundaries", {}).get("sixes", 0)
-    m3.metric("Boundaries", f"{fours}×4  {sixes}×6")
-    m4.metric("Dot Ball %", f"{stats.get('dot_ball_percentage', 0)}%")
-
-    st.divider()
-
-    # Charts row
-    col1, col2 = st.columns(2)
-
-    with col1:
-        st.subheader("Wagon Wheel")
-        fig_wagon = draw_wagon_wheel(stats.get("scoring_zones", {}))
-        st.plotly_chart(fig_wagon, use_container_width=True)
-
-    with col2:
-        st.subheader("Pitch Map")
-        fig_pitch = draw_pitch_map(stats.get("delivery_breakdown", {}))
-        st.plotly_chart(fig_pitch, use_container_width=True)
-
-    # Shot distribution
-    st.subheader("Shot Distribution")
-    fig_shots = draw_shot_distribution(stats.get("shot_distribution", {}))
-    st.plotly_chart(fig_shots, use_container_width=True)
-
-    # Match report
-    st.subheader("AI Match Report")
-    st.write(report)
-
-    # Raw data
-    with st.expander("📊 Raw delivery data"):
-        st.json(deliveries)
-
-    with st.expander("📈 Full statistics"):
-        st.json(stats)
-
-    # Download button
-    export = {
-        "deliveries": deliveries,
-        "stats": stats,
-        "report": report,
-    }
-    st.download_button(
-        "💾 Download Results (JSON)",
-        data=json.dumps(export, indent=2),
-        file_name="cricvision_results.json",
-        mime="application/json",
     )
