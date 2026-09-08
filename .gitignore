@@ -46,3 +46,6 @@ CLAUDE.local.md
 .graphify/
 .codegraph/
 docs/.graph/
+# Agent skills vendored by dependency installs — symlinks into .venv, rewritten by any sync
+.agents/
+.claude/skills/developing-with-streamlit
