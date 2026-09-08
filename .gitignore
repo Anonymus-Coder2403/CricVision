@@ -41,3 +41,8 @@ sample_data/*.mp4
 
 # Claude Code local
 CLAUDE.local.md
+
+# Knowledge graph artifacts — generated output, never committed
+.graphify/
+.codegraph/
+docs/.graph/
